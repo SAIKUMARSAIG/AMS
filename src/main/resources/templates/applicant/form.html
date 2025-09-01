@@ -1,249 +1,335 @@
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"-->
-<!--      layout:decorate="~{layout}">-->
-<!--<head>-->
-<!--    <title th:text="${applicant.id == null} ? 'Add Applicant' : 'Edit Applicant'"></title>-->
-<!--</head>-->
-<!--<body>-->
-<!--<div layout:fragment="content">-->
-<!--    &lt;!&ndash; Header Section &ndash;&gt;-->
-<!--    <div class="mb-8">-->
-<!--        <h1 class="text-2xl font-bold text-gray-900" th:text="${applicant.id == null} ? 'Add New Applicant' : 'Edit Applicant'"></h1>-->
-<!--        <p class="mt-2 text-sm text-gray-700" th:text="${applicant.id == null} ? 'Fill out the form below to add a new applicant' : 'Update the applicant information below'"></p>-->
-<!--    </div>-->
-
-<!--    &lt;!&ndash; Form Section &ndash;&gt;-->
-<!--    <div class="bg-white shadow overflow-hidden sm:rounded-lg">-->
-<!--        <form th:action="${applicant.id == null} ? @{/applicants/save} : @{/applicants/save}"-->
-<!--              th:object="${applicant}" method="post" class="divide-y divide-gray-200">-->
-<!--            <input type="hidden" th:field="*{id}">-->
-
-<!--            &lt;!&ndash; Personal Information Section &ndash;&gt;-->
-<!--            <div class="px-4 py-5 sm:p-6">-->
-<!--                <h2 class="text-lg font-medium text-gray-900 mb-4">Personal Information</h2>-->
-<!--                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">-->
-<!--                    <div>-->
-<!--                        <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name *</label>-->
-<!--                        <input type="text" id="fullName" th:field="*{fullName}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>-->
-<!--                    </div>-->
-<!--                    <div>-->
-<!--                        <label for="email" class="block text-sm font-medium text-gray-700">Email *</label>-->
-<!--                        <input type="email" id="email" th:field="*{email}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>-->
-<!--                    </div>-->
-<!--                    <div>-->
-<!--                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>-->
-<!--                        <input type="tel" id="phone" th:field="*{phone}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">-->
-<!--                    </div>-->
-<!--                    <div>-->
-<!--                        <label for="positionApplied" class="block text-sm font-medium text-gray-700">Position Applied *</label>-->
-<!--                        <input type="text" id="positionApplied" th:field="*{positionApplied}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            &lt;!&ndash; Application Details Section &ndash;&gt;-->
-<!--            <div class="px-4 py-5 sm:p-6">-->
-<!--                <h2 class="text-lg font-medium text-gray-900 mb-4">Application Details</h2>-->
-<!--                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">-->
-<!--                    <div>-->
-<!--                        <label for="status" class="block text-sm font-medium text-gray-700">Status</label>-->
-<!--                        <select id="status" th:field="*{status}" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">-->
-<!--                            <option value="NEW">New</option>-->
-<!--                            <option value="REVIEWED">Reviewed</option>-->
-<!--                            <option value="INTERVIEWED">Interviewed</option>-->
-<!--                            <option value="ACCEPTED">Accepted</option>-->
-<!--                            <option value="REJECTED">Rejected</option>-->
-<!--                        </select>-->
-<!--                    </div>-->
-<!--                    <div>-->
-<!--                        <label for="applicationDate" class="block text-sm font-medium text-gray-700">Application Date</label>-->
-<!--                        <input type="date" id="applicationDate" th:field="*{applicationDate}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">-->
-<!--                    </div>-->
-<!--                    <div>-->
-<!--                        <label for="experienceYears" class="block text-sm font-medium text-gray-700">Experience (Years)</label>-->
-<!--                        <input type="number" id="experienceYears" th:field="*{experienceYears}" min="0" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">-->
-<!--                    </div>-->
-<!--                    <div>-->
-<!--                        <label for="skills" class="block text-sm font-medium text-gray-700">Skills</label>-->
-<!--                        <input type="text" id="skills" th:field="*{skills}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" placeholder="Comma separated list">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            &lt;!&ndash; Resume Section &ndash;&gt;-->
-<!--            <div class="px-4 py-5 sm:p-6">-->
-<!--                <h2 class="text-lg font-medium text-gray-900 mb-4">Resume Information</h2>-->
-<!--                <div>-->
-<!--                    <label for="resumeSummary" class="block text-sm font-medium text-gray-700">Resume Summary</label>-->
-<!--                    <textarea id="resumeSummary" th:field="*{resumeSummary}" rows="4" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"></textarea>-->
-<!--                </div>-->
-<!--                <div class="mt-4">-->
-<!--                    <label class="block text-sm font-medium text-gray-700">Upload Resume</label>-->
-<!--                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">-->
-<!--                        <div class="space-y-1 text-center">-->
-<!--                            <div class="flex text-sm text-gray-600">-->
-<!--                                <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">-->
-<!--                                    <span>Upload a file</span>-->
-<!--                                    <input id="file-upload" name="file-upload" type="file" class="sr-only">-->
-<!--                                </label>-->
-<!--                                <p class="pl-1">or drag and drop</p>-->
-<!--                            </div>-->
-<!--                            <p class="text-xs text-gray-500">PDF, DOC, DOCX up to 10MB</p>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            &lt;!&ndash; Form Actions &ndash;&gt;-->
-<!--            <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">-->
-<!--                <a th:href="@{/applicants/list}" class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">-->
-<!--                    Cancel-->
-<!--                </a>-->
-<!--                <button type="submit" class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">-->
-<!--                    <span th:text="${applicant.id == null} ? 'Add Applicant' : 'Update Applicant'"></span>-->
-<!--                </button>-->
-<!--            </div>-->
-<!--        </form>-->
-<!--    </div>-->
-
-<!--    &lt;!&ndash; Help Section &ndash;&gt;-->
-<!--    <div class="bg-white shadow rounded-lg mt-6 p-6">-->
-<!--        <h2 class="text-lg font-medium text-gray-900 mb-2">Need help?</h2>-->
-<!--        <p class="text-sm text-gray-600">If you're having trouble filling out this form, please contact the HR department at hr@example.com or call (123) 456-7890.</p>-->
-<!--    </div>-->
-<!--</div>-->
-<!--</body>-->
-<!--</html>-->
-
-
-
-
-
-
-
-
-
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout}">
+    <!DOCTYPE html>
+<html lang="en" class="h-full" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <title th:text="${applicant.id != null} ? 'Edit Applicant' : 'Add Applicant'"></title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${applicant.id == null} ? 'Add Applicant' : 'Edit Applicant'"></title>
-
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fef9ef',
+                            100: '#fef3d6',
+                            500: '#f4b400',
+                            600: '#e2a300',
+                            700: '#c88e00',
+                        },
+                        secondary: {
+                            500: '#ff6f61',
+                            600: '#e55a50',
+                        },
+                        accent: {
+                            500: '#6b21a8',
+                            600: '#5a1a8f',
+                        }
+                    },
+                    boxShadow: {
+                        'funk': '0 8px 24px -4px rgba(0, 0, 0, 0.15)',
+                        'funk-lg': '0 12px 36px -6px rgba(0, 0, 0, 0.2)'
+                    },
+                    backgroundImage: {
+                        'funk-gradient': 'linear-gradient(135deg, #ff6f61 0%, #f4b400 50%, #6b21a8 100%)',
+                    },
+                    transitionProperty: {
+                        'height': 'height',
+                        'spacing': 'margin, padding',
+                        'transform': 'transform'
+                    },
+                    fontFamily: {
+                        'fredoka': ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .funk-bg {
+            background: linear-gradient(135deg, #ff6f61 0%, #f4b400 50%, #6b21a8 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .input-icon {
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        input:focus + .input-icon, select:focus + .input-icon {
+            transform: scale(1.1);
+            color: #f4b400;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .section-header {
+            font-family: 'Fredoka', sans-serif;
+        }
+    </style>
 </head>
-<body>
-<div layout:fragment="content">
-    <!-- Header Section -->
-    <div class="mb-8">
-        <h1 class="text-2xl font-bold text-gray-900" th:text="${applicant.id == null} ? 'Add New Applicant' : 'Edit Applicant'"></h1>
-        <p class="mt-2 text-sm text-gray-700" th:text="${applicant.id == null} ? 'Fill out the form below to add a new applicant' : 'Update the applicant information below'"></p>
-    </div>
-
-    <!-- Form Section -->
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-        <form th:action="${applicant.id == null} ? @{/applicants/save} : @{/applicants/save}"
-              th:object="${applicant}" method="post" class="divide-y divide-gray-200">
-            <input type="hidden" th:field="*{id}">
-
-            <!-- Personal Information Section -->
-            <div class="px-4 py-5 sm:p-6">
-                <h2 class="text-lg font-medium text-gray-900 mb-4">Personal Information</h2>
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                        <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name *</label>
-                        <input type="text" id="fullName" th:field="*{fullName}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>
+<body class="h-full funk-bg">
+<div class="min-h-full">
+    <!-- Navigation Bar -->
+    <nav class="bg-accent-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i th:href="@{/applicants}" class="fa-solid fa-users text-primary-500 text-2xl cursor-pointer"></i>
                     </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700">Email *</label>
-                        <input type="email" id="email" th:field="*{email}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a th:href="@{/applicants}" class="bg-accent-700 text-white px-3 py-2 rounded-md text-sm font-medium font-fredoka" aria-current="page">Dashboard</a>
+                            <a th:href="@{/applicants/list}" class="text-primary-100 hover:bg-accent-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium font-fredoka">Applicants</a>
+                            <a href="#" class="text-primary-100 hover:bg-accent-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium font-fredoka">Jobs</a>
+                            <a href="#" class="text-primary-100 hover:bg-accent-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium font-fredoka">Reports</a>
+                        </div>
                     </div>
-                    <div>
-                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
-                        <input type="tel" id="phone" th:field="*{phone}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
-                    </div>
-                    <div>
-                        <label for="positionApplied" class="block text-sm font-medium text-gray-700">Position Applied *</label>
-                        <input type="text" id="positionApplied" th:field="*{positionApplied}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6">
+                        <button type="button" class="bg-accent-600 p-1 rounded-full text-primary-100 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-accent-600 focus:ring-primary-500">
+                            <span class="sr-only">View notifications</span>
+                            <i class="fa-regular fa-bell"></i>
+                        </button>
                     </div>
                 </div>
             </div>
+        </div>
+    </nav>
 
-            <!-- Application Details Section -->
-            <div class="px-4 py-5 sm:p-6">
-                <h2 class="text-lg font-medium text-gray-900 mb-4">Application Details</h2>
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                        <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
-                        <select id="status" th:field="*{status}" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                            <option value="NEW">New</option>
-                            <option value="REVIEWED">Reviewed</option>
-                            <option value="INTERVIEWED">Interviewed</option>
-                            <option value="ACCEPTED">Accepted</option>
-                            <option value="REJECTED">Rejected</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="applicationDate" class="block text-sm font-medium text-gray-700">Application Date</label>
-                        <input type="date" id="applicationDate" th:field="*{applicationDate}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
-                    </div>
-                    <div>
-                        <label for="experienceYears" class="block text-sm font-medium text-gray-700">Experience (Years)</label>
-                        <input type="number" id="experienceYears" th:field="*{experienceYears}" min="0" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
-                    </div>
-                    <div>
-                        <label for="skills" class="block text-sm font-medium text-gray-700">Skills</label>
-                        <input type="text" id="skills" th:field="*{skills}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" placeholder="Comma separated list">
-                    </div>
-                </div>
-            </div>
+    <!-- Page Header -->
+    <header class="bg-white shadow-funk">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-bold tracking-tight text-gray-900 font-fredoka" th:text="${applicant.id != null} ? 'Edit Applicant Information' : 'Add New Applicant'"></h1>
+            <p class="mt-2 text-sm text-gray-600" th:text="${applicant.id != null} ? 'Update the candidate’s profile with flair!' : 'Create a vibrant new candidate profile!'"></p>
+        </div>
+    </header>
 
-            <!-- Resume Section -->
-            <div class="px-4 py-5 sm:p-6">
-                <h2 class="text-lg font-medium text-gray-900 mb-4">Resume Information</h2>
-                <div>
-                    <label for="resumeSummary" class="block text-sm font-medium text-gray-700">Resume Summary</label>
-                    <textarea id="resumeSummary" th:field="*{resumeSummary}" rows="4" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"></textarea>
-                </div>
-                <div class="mt-4">
-                    <label class="block text-sm font-medium text-gray-700">Upload Resume</label>
-                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                        <div class="space-y-1 text-center">
-                            <div class="flex text-sm text-gray-600">
-                                <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
-                                    <span>Upload a file</span>
-                                    <input id="file-upload" name="file-upload" type="file" class="sr-only">
-                                </label>
-                                <p class="pl-1">or drag and drop</p>
+    <!-- Main Content -->
+    <main>
+        <div class="max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8 space-y-8">
+            <form th:action="@{/applicants/save}" th:object="${applicant}" method="post">
+                <!-- Hidden input for the ID -->
+                <input type="hidden" th:if="${applicant.id != null}" th:field="*{id}">
+
+                <div class="bg-white shadow-funk rounded-2xl overflow-hidden transform hover:scale-[1.01] transition-transform duration-300">
+                    <div class="p-6 sm:p-8">
+                        <!-- Form Fields -->
+                        <div class="grid grid-cols-1 gap-y-6 gap-x-6 sm:grid-cols-6">
+                            <div class="sm:col-span-3">
+                                <label for="fullName" class="block text-sm font-medium text-gray-700 font-fredoka">Full Name *</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" th:field="*{fullName}" id="fullName" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200" required>
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-user text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
                             </div>
-                            <p class="text-xs text-gray-500">PDF, DOC, DOCX up to 10MB</p>
+
+                            <div class="sm:col-span-3">
+                                <label for="email" class="block text-sm font-medium text-gray-700 font-fredoka">Email Address *</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="email" th:field="*{email}" id="email" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200" required>
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-envelope text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label for="phone" class="block text-sm font-medium text-gray-700 font-fredoka">Phone Number</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="tel" th:field="*{phone}" id="phone" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-phone text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label for="positionApplied" class="block text-sm font-medium text-gray-700 font-fredoka">Position Applied *</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" th:field="*{positionApplied}" id="positionApplied" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200" required>
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-briefcase text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label for="status" class="block text-sm font-medium text-gray-700 font-fredoka">Status *</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <select th:field="*{status}" id="status" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200" required>
+                                        <option value="NEW">New</option>
+                                        <option value="REVIEWED">Reviewed</option>
+                                        <option value="INTERVIEW">Interview</option>
+                                        <option value="OFFER">Offer</option>
+                                        <option value="HIRED">Hired</option>
+                                        <option value="REJECTED">Rejected</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-info-circle text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label for="applicationDate" class="block text-sm font-medium text-gray-700 font-fredoka">Application Date</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="date" th:field="*{applicationDate}" id="applicationDate" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-calendar-alt text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label for="experienceYears" class="block text-sm font-medium text-gray-700 font-fredoka">Experience (Years)</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="number" th:field="*{experienceYears}" id="experienceYears" min="0" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-clock text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label for="skills" class="block text-sm font-medium text-gray-700 font-fredoka">Skills</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" th:field="*{skills}" id="skills" class="block w-full pl-10 pr-3 py-3 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200" placeholder="e.g., Java, Spring, SQL">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-tools text-secondary-500 input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-6">
+                                <label for="resumeSummary" class="block text-sm font-medium text-gray-700 font-fredoka">Resume Summary</label>
+                                <textarea th:field="*{resumeSummary}" id="resumeSummary" rows="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-primary-50 transition-all duration-200"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                        <a th:href="@{/applicants/list}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200">
+                            Cancel
+                        </a>
+                        <button type="submit" class="ml-3 inline-flex items-center justify-center rounded-md border border-transparent bg-primary-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200">
+                            <span th:text="${applicant.id != null} ? 'Update Applicant' : 'Save Applicant'"></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Static Sections: About, Contact -->
+            <div class="grid grid-cols-1 gap-8 mt-8">
+                <!-- About Section -->
+                <div class="bg-white rounded-2xl shadow-funk overflow-hidden transform hover:scale-[1.01] transition-transform duration-300">
+                    <div class="px-6 py-5 border-b border-gray-100">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center section-header">
+                            <i class="fas fa-info-circle text-primary-600 mr-2"></i>
+                            About ApplicantPro
+                        </h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-base font-medium text-gray-900 font-fredoka">Our Funky Mission</h3>
+                                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                    ApplicantPro brings the groove to hiring with vibrant, easy-to-use tools that make building your dream team a blast. We’re all about bold efficiency and colorful results!
+                                </p>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-medium text-gray-900 font-fredoka">Why We Rock</h3>
+                                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                    Our platform mixes style and substance with a funky interface, real-time analytics, and customizable workflows to keep your hiring process in tune.
+                                </p>
+                                <ul class="mt-3 space-y-2 text-sm text-gray-600">
+                                    <li class="flex items-center"><i class="fas fa-check-circle text-primary-600 mr-2"></i> Groovy applicant tracking</li>
+                                    <li class="flex items-center"><i class="fas fa-check-circle text-primary-600 mr-2"></i> Rad analytics dashboard</li>
+                                    <li class="flex items-center"><i class="fas fa-check-circle text-primary-600 mr-2"></i> Totally customizable pipelines</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <a href="#" class="mt-6 inline-block text-sm font-medium text-primary-600 hover:text-primary-800 transition-all duration-200 font-fredoka">
+                            Get the full vibe <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="bg-white rounded-2xl shadow-funk overflow-hidden transform hover:scale-[1.01] transition-transform duration-300">
+                    <div class="px-6 py-5 border-b border-gray-100">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center section-header">
+                            <i class="fas fa-envelope text-primary-600 mr-2"></i>
+                            Contact Us
+                        </h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-base font-medium text-gray-900 font-fredoka">Drop Us a Beat</h3>
+                                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                    Got questions or need some funk in your hiring process? Our support crew is ready to jam with you on any ApplicantPro topic.
+                                </p>
+                                <div class="mt-4 space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-envelope text-primary-600 mr-2"></i>
+                                        <a href="mailto:support@applicantpro.com" class="text-sm text-primary-600 hover:text-primary-800">support@applicantpro.com</a>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-phone text-primary-600 mr-2"></i>
+                                        <a href="tel:+1234567890" class="text-sm text-primary-600 hover:text-primary-800">+1 (234) 567-890</a>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-comment-dots text-primary-600 mr-2"></i>
+                                        <a href="#" class="text-sm text-primary-600 hover:text-primary-800">Live Chat Jam</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-medium text-gray-900 font-fredoka">Support Grooves</h3>
+                                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                    <strong>Support Hours:</strong><br>
+                                    Monday - Friday: 8:00 AM - 6:00 PM (EST)<br>
+                                    Saturday: 10:00 AM - 2:00 PM (EST)<br>
+                                    Sunday: Closed
+                                </p>
+                                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                    <strong>Headquarters:</strong><br>
+                                    123 Hiring Street, Suite 100<br>
+                                    Talent City, TC 12345, USA
+                                </p>
+                                <a href="#" class="mt-4 inline-block text-sm font-medium text-primary-600 hover:text-primary-800 font-fredoka">
+                                    Book a funky demo <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </main>
 
-            <!-- Form Actions -->
-            <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
-                <a th:href="@{/applicants/list}" class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    Cancel
-                </a>
-                <button type="submit" class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    <span th:text="${applicant.id == null} ? 'Add Applicant' : 'Update Applicant'"></span>
-                </button>
-            </div>
-        </form>
-    </div>
-
-    <!-- Help Section -->
-    <div class="bg-white shadow rounded-lg mt-6 p-6">
-        <h2 class="text-lg font-medium text-gray-900 mb-2">Need help?</h2>
-        <p class="text-sm text-gray-600">If you're having trouble filling out this form, please contact the HR department at hr@example.com or call (123) 456-7890.</p>
-    </div>
+    <!-- Footer -->
+    <footer class="bg-accent-600 mt-auto">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center text-primary-100 text-sm font-fredoka">
+            &copy; 2025 ApplicantPro, Inc. All rights reserved.
+        </div>
+    </footer>
 </div>
 </body>
 </html>

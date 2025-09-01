@@ -1,0 +1,1610 @@
+<!--&lt;!&ndash;<!DOCTYPE html>&ndash;&gt;-->
+<!--&lt;!&ndash;<html xmlns:th="http://www.thymeleaf.org">&ndash;&gt;-->
+<!--&lt;!&ndash;<head>&ndash;&gt;-->
+<!--&lt;!&ndash;    <title>Dashboard</title>&ndash;&gt;-->
+<!--&lt;!&ndash;    <meta charset="UTF-8">&ndash;&gt;-->
+<!--&lt;!&ndash;    <meta name="viewport" content="width=device-width, initial-scale=1.0">&ndash;&gt;-->
+
+<!--&lt;!&ndash;    &lt;!&ndash; Added required libraries directly to this file &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;    <script src="https://cdn.tailwindcss.com"></script>&ndash;&gt;-->
+<!--&lt;!&ndash;    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">&ndash;&gt;-->
+<!--&lt;!&ndash;    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>&ndash;&gt;-->
+<!--&lt;!&ndash;</head>&ndash;&gt;-->
+<!--&lt;!&ndash;<body class="bg-gray-50">&ndash;&gt;-->
+
+<!--&lt;!&ndash;<div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8 space-y-10">&ndash;&gt;-->
+<!--&lt;!&ndash;    &lt;!&ndash; Improved Header &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl shadow-lg p-8 text-white">&ndash;&gt;-->
+<!--&lt;!&ndash;        <h1 class="text-3xl font-bold tracking-tight mb-2">Applicant Dashboard</h1>&ndash;&gt;-->
+<!--&lt;!&ndash;        <p class="text-indigo-100 max-w-2xl">&ndash;&gt;-->
+<!--&lt;!&ndash;            Welcome to your applicant management system. Here's a real-time overview of your recruitment pipeline.&ndash;&gt;-->
+<!--&lt;!&ndash;        </p>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    &lt;!&ndash; Improved Stats Cards &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash; Total Applicants &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="bg-white overflow-hidden rounded-xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="p-5">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="flex items-center">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="flex-shrink-0 bg-indigo-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <i class="fa-solid fa-users text-indigo-600 text-xl"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="ml-4 w-0 flex-1">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dt class="text-sm font-medium text-gray-500 truncate">Total Applicants</dt>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.total}">0</dd>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        &lt;!&ndash; New Applicants &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="bg-white overflow-hidden rounded-xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="p-5">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="flex items-center">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="flex-shrink-0 bg-blue-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <i class="fa-solid fa-file-alt text-blue-600 text-xl"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="ml-4 w-0 flex-1">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dt class="text-sm font-medium text-gray-500 truncate">New</dt>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.new}">0</dd>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        &lt;!&ndash; Reviewed &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="bg-white overflow-hidden rounded-xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="p-5">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="flex items-center">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="flex-shrink-0 bg-yellow-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <i class="fa-solid fa-search text-yellow-600 text-xl"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="ml-4 w-0 flex-1">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dt class="text-sm font-medium text-gray-500 truncate">Reviewed</dt>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.reviewed}">0</dd>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        &lt;!&ndash; Interviewed &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="bg-white overflow-hidden rounded-xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="p-5">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="flex items-center">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="flex-shrink-0 bg-purple-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <i class="fa-solid fa-comments text-purple-600 text-xl"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="ml-4 w-0 flex-1">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dt class="text-sm font-medium text-gray-500 truncate">Interviewed</dt>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.interviewed}">0</dd>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        &lt;!&ndash; Accepted &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="bg-white overflow-hidden rounded-xl shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="p-5">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="flex items-center">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="flex-shrink-0 bg-green-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <i class="fa-solid fa-check text-green-600 text-xl"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="ml-4 w-0 flex-1">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dt class="text-sm font-medium text-gray-500 truncate">Accepted</dt>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.accepted}">0</dd>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    &lt;!&ndash; Charts Section &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="bg-white shadow-md rounded-xl p-6">&ndash;&gt;-->
+<!--&lt;!&ndash;            <h2 class="text-lg font-semibold text-gray-900 mb-4">Applicant Status Distribution</h2>&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="h-80 flex justify-center">&ndash;&gt;-->
+<!--&lt;!&ndash;                <canvas id="statusChart"></canvas>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <div class="bg-white shadow-md rounded-xl p-6">&ndash;&gt;-->
+<!--&lt;!&ndash;            <h2 class="text-lg font-semibold text-gray-900 mb-4">Application Timeline</h2>&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="h-80">&ndash;&gt;-->
+<!--&lt;!&ndash;                <canvas id="timelineChart"></canvas>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    &lt;!&ndash; Improved Quick Actions &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;    <div class="bg-white shadow-md rounded-xl p-6">&ndash;&gt;-->
+<!--&lt;!&ndash;        <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">&ndash;&gt;-->
+<!--&lt;!&ndash;            &lt;!&ndash; Primary Action &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            <a th:href="@{/applicants/new}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">&ndash;&gt;-->
+<!--&lt;!&ndash;                <i class="fa-solid fa-plus mr-2"></i> Add New Applicant&ndash;&gt;-->
+<!--&lt;!&ndash;            </a>&ndash;&gt;-->
+<!--&lt;!&ndash;            &lt;!&ndash; Secondary Action &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            <a th:href="@{/applicants/list}" class="inline-flex items-center justify-center px-5 py-3 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">&ndash;&gt;-->
+<!--&lt;!&ndash;                <i class="fa-solid fa-list mr-2"></i> View All Applicants&ndash;&gt;-->
+<!--&lt;!&ndash;            </a>&ndash;&gt;-->
+<!--&lt;!&ndash;            &lt;!&ndash; Tertiary Action &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            <button class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-sm font-medium rounded-lg text-green-700 bg-green-100 hover:bg-green-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors">&ndash;&gt;-->
+<!--&lt;!&ndash;                <i class="fa-solid fa-file-export mr-2"></i> Export Data&ndash;&gt;-->
+<!--&lt;!&ndash;            </button>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;    <script th:inline="javascript">&ndash;&gt;-->
+<!--&lt;!&ndash;        document.addEventListener('DOMContentLoaded', function() {&ndash;&gt;-->
+<!--&lt;!&ndash;            // Status Chart&ndash;&gt;-->
+<!--&lt;!&ndash;            const statusCtx = document.getElementById('statusChart').getContext('2d');&ndash;&gt;-->
+<!--&lt;!&ndash;            new Chart(statusCtx, {&ndash;&gt;-->
+<!--&lt;!&ndash;                type: 'doughnut',&ndash;&gt;-->
+<!--&lt;!&ndash;                data: {&ndash;&gt;-->
+<!--&lt;!&ndash;                    labels: ['New', 'Reviewed', 'Interviewed', 'Accepted', 'Rejected'],&ndash;&gt;-->
+<!--&lt;!&ndash;                    datasets: [{&ndash;&gt;-->
+<!--&lt;!&ndash;                        data: [&ndash;&gt;-->
+<!--&lt;!&ndash;                            /*[[${stats.new}]]*/ 0,&ndash;&gt;-->
+<!--&lt;!&ndash;                            /*[[${stats.reviewed}]]*/ 0,&ndash;&gt;-->
+<!--&lt;!&ndash;                            /*[[${stats.interviewed}]]*/ 0,&ndash;&gt;-->
+<!--&lt;!&ndash;                            /*[[${stats.accepted}]]*/ 0,&ndash;&gt;-->
+<!--&lt;!&ndash;                            /*[[${stats.rejected}]]*/ 0&ndash;&gt;-->
+<!--&lt;!&ndash;                        ],&ndash;&gt;-->
+<!--&lt;!&ndash;                        backgroundColor: [&ndash;&gt;-->
+<!--&lt;!&ndash;                            '#3b82f6', // New (blue)&ndash;&gt;-->
+<!--&lt;!&ndash;                            '#f59e0b', // Reviewed (yellow)&ndash;&gt;-->
+<!--&lt;!&ndash;                            '#a855f7', // Interviewed (purple)&ndash;&gt;-->
+<!--&lt;!&ndash;                            '#10b981', // Accepted (green)&ndash;&gt;-->
+<!--&lt;!&ndash;                            '#ef4444'  // Rejected (red)&ndash;&gt;-->
+<!--&lt;!&ndash;                        ],&ndash;&gt;-->
+<!--&lt;!&ndash;                        borderColor: '#ffffff',&ndash;&gt;-->
+<!--&lt;!&ndash;                        borderWidth: 4,&ndash;&gt;-->
+<!--&lt;!&ndash;                        hoverBorderWidth: 4,&ndash;&gt;-->
+<!--&lt;!&ndash;                        hoverBorderColor: '#f3f4f6'&ndash;&gt;-->
+<!--&lt;!&ndash;                    }]&ndash;&gt;-->
+<!--&lt;!&ndash;                },&ndash;&gt;-->
+<!--&lt;!&ndash;                options: {&ndash;&gt;-->
+<!--&lt;!&ndash;                    responsive: true,&ndash;&gt;-->
+<!--&lt;!&ndash;                    maintainAspectRatio: false,&ndash;&gt;-->
+<!--&lt;!&ndash;                    cutout: '70%',&ndash;&gt;-->
+<!--&lt;!&ndash;                    plugins: {&ndash;&gt;-->
+<!--&lt;!&ndash;                        legend: {&ndash;&gt;-->
+<!--&lt;!&ndash;                            position: 'bottom',&ndash;&gt;-->
+<!--&lt;!&ndash;                            labels: {&ndash;&gt;-->
+<!--&lt;!&ndash;                                padding: 20,&ndash;&gt;-->
+<!--&lt;!&ndash;                                usePointStyle: true,&ndash;&gt;-->
+<!--&lt;!&ndash;                                pointStyle: 'circle'&ndash;&gt;-->
+<!--&lt;!&ndash;                            }&ndash;&gt;-->
+<!--&lt;!&ndash;                        }&ndash;&gt;-->
+<!--&lt;!&ndash;                    }&ndash;&gt;-->
+<!--&lt;!&ndash;                }&ndash;&gt;-->
+<!--&lt;!&ndash;            });&ndash;&gt;-->
+
+<!--&lt;!&ndash;            // Timeline Chart&ndash;&gt;-->
+<!--&lt;!&ndash;            const timelineCtx = document.getElementById('timelineChart').getContext('2d');&ndash;&gt;-->
+<!--&lt;!&ndash;            new Chart(timelineCtx, {&ndash;&gt;-->
+<!--&lt;!&ndash;                type: 'line',&ndash;&gt;-->
+<!--&lt;!&ndash;                data: {&ndash;&gt;-->
+<!--&lt;!&ndash;                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],&ndash;&gt;-->
+<!--&lt;!&ndash;                    datasets: [{&ndash;&gt;-->
+<!--&lt;!&ndash;                        label: 'Applications',&ndash;&gt;-->
+<!--&lt;!&ndash;                        data: [12, 19, 3, 5, 2, 3],&ndash;&gt;-->
+<!--&lt;!&ndash;                        backgroundColor: 'rgba(99, 102, 241, 0.1)',&ndash;&gt;-->
+<!--&lt;!&ndash;                        borderColor: 'rgba(99, 102, 241, 1)',&ndash;&gt;-->
+<!--&lt;!&ndash;                        pointBackgroundColor: 'rgba(99, 102, 241, 1)',&ndash;&gt;-->
+<!--&lt;!&ndash;                        pointBorderColor: '#fff',&ndash;&gt;-->
+<!--&lt;!&ndash;                        pointHoverBackgroundColor: '#fff',&ndash;&gt;-->
+<!--&lt;!&ndash;                        pointHoverBorderColor: 'rgba(99, 102, 241, 1)',&ndash;&gt;-->
+<!--&lt;!&ndash;                        borderWidth: 2.5,&ndash;&gt;-->
+<!--&lt;!&ndash;                        tension: 0.4,&ndash;&gt;-->
+<!--&lt;!&ndash;                        fill: true&ndash;&gt;-->
+<!--&lt;!&ndash;                    }]&ndash;&gt;-->
+<!--&lt;!&ndash;                },&ndash;&gt;-->
+<!--&lt;!&ndash;                options: {&ndash;&gt;-->
+<!--&lt;!&ndash;                    responsive: true,&ndash;&gt;-->
+<!--&lt;!&ndash;                    maintainAspectRatio: false,&ndash;&gt;-->
+<!--&lt;!&ndash;                    scales: {&ndash;&gt;-->
+<!--&lt;!&ndash;                        y: {&ndash;&gt;-->
+<!--&lt;!&ndash;                            beginAtZero: true,&ndash;&gt;-->
+<!--&lt;!&ndash;                            grid: {&ndash;&gt;-->
+<!--&lt;!&ndash;                                drawBorder: false,&ndash;&gt;-->
+<!--&lt;!&ndash;                            }&ndash;&gt;-->
+<!--&lt;!&ndash;                        },&ndash;&gt;-->
+<!--&lt;!&ndash;                        x: {&ndash;&gt;-->
+<!--&lt;!&ndash;                            grid: {&ndash;&gt;-->
+<!--&lt;!&ndash;                                display: false&ndash;&gt;-->
+<!--&lt;!&ndash;                            }&ndash;&gt;-->
+<!--&lt;!&ndash;                        }&ndash;&gt;-->
+<!--&lt;!&ndash;                    },&ndash;&gt;-->
+<!--&lt;!&ndash;                    plugins: {&ndash;&gt;-->
+<!--&lt;!&ndash;                        legend: {&ndash;&gt;-->
+<!--&lt;!&ndash;                            display: false&ndash;&gt;-->
+<!--&lt;!&ndash;                        }&ndash;&gt;-->
+<!--&lt;!&ndash;                    }&ndash;&gt;-->
+<!--&lt;!&ndash;                }&ndash;&gt;-->
+<!--&lt;!&ndash;            });&ndash;&gt;-->
+<!--&lt;!&ndash;        });&ndash;&gt;-->
+<!--&lt;!&ndash;    </script>&ndash;&gt;-->
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+<!--&lt;!&ndash;</body>&ndash;&gt;-->
+<!--&lt;!&ndash;</html>&ndash;&gt;-->
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>Dashboard</title>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+
+<!--    &lt;!&ndash; CSS Libraries &ndash;&gt;-->
+<!--    <script src="https://cdn.tailwindcss.com"></script>-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
+
+<!--    &lt;!&ndash; Custom Tailwind Config &ndash;&gt;-->
+<!--    <script>-->
+<!--        tailwind.config = {-->
+<!--            theme: {-->
+<!--                extend: {-->
+<!--                    colors: {-->
+<!--                        primary: {-->
+<!--                            50: '#f0f9ff',-->
+<!--                            100: '#e0f2fe',-->
+<!--                            500: '#3b82f6',-->
+<!--                            600: '#2563eb',-->
+<!--                            700: '#1d4ed8',-->
+<!--                        },-->
+<!--                        secondary: {-->
+<!--                            500: '#64748b',-->
+<!--                            600: '#475569',-->
+<!--                        }-->
+<!--                    },-->
+<!--                    boxShadow: {-->
+<!--                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.08)',-->
+<!--                        'soft-lg': '0 10px 30px -5px rgba(0, 0, 0, 0.1)'-->
+<!--                    }-->
+<!--                }-->
+<!--            }-->
+<!--        }-->
+<!--    </script>-->
+<!--</head>-->
+
+<!--<body class="bg-gray-50 font-sans antialiased">-->
+<!--<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">-->
+<!--    &lt;!&ndash; Hero Header &ndash;&gt;-->
+<!--    <div class="bg-gradient-to-r from-primary-600 to-indigo-700 rounded-2xl shadow-lg overflow-hidden">-->
+<!--        <div class="px-8 py-10 sm:p-12">-->
+<!--            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">-->
+<!--                <div class="max-w-2xl">-->
+<!--                    <h1 class="text-3xl sm:text-4xl font-bold text-white mb-3">Welcome to ApplicantPro</h1>-->
+<!--                    <p class="text-lg text-indigo-100 opacity-90 mb-6">-->
+<!--                        Streamline your hiring process with powerful applicant tracking and analytics.-->
+<!--                    </p>-->
+<!--                    <div class="flex space-x-4">-->
+<!--                        <a th:href="@{/applicants/new}"-->
+<!--                           class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200">-->
+<!--                            <i class="fas fa-plus mr-2"></i> Add New Applicant-->
+<!--                        </a>-->
+<!--                        <a th:href="@{/applicants/list}"-->
+<!--                           class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-primary-700 bg-white hover:bg-gray-50 transition-all duration-200">-->
+<!--                            <i class="fas fa-users mr-2"></i> View Candidates-->
+<!--                        </a>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="hidden md:block">-->
+<!--                    <div class="w-48 h-48 bg-white/10 rounded-full backdrop-blur-sm flex items-center justify-center">-->
+<!--                        <i class="fas fa-user-tie text-white text-6xl opacity-80"></i>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Stats Cards Grid &ndash;&gt;-->
+<!--    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">-->
+<!--        &lt;!&ndash; Total Applicants &ndash;&gt;-->
+<!--        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">-->
+<!--            <div class="p-6">-->
+<!--                <div class="flex items-center">-->
+<!--                    <div class="flex-shrink-0 bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">-->
+<!--                        <i class="fas fa-users text-primary-600 text-xl"></i>-->
+<!--                    </div>-->
+<!--                    <div class="ml-4 w-0 flex-1">-->
+<!--                        <dt class="text-sm font-medium text-gray-500 truncate">Total Applicants</dt>-->
+<!--                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.total}">0</dd>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="mt-4">-->
+<!--                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">-->
+<!--                            <i class="fas fa-arrow-up mr-1"></i> 12% from last month-->
+<!--                        </span>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; New Applicants &ndash;&gt;-->
+<!--        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">-->
+<!--            <div class="p-6">-->
+<!--                <div class="flex items-center">-->
+<!--                    <div class="flex-shrink-0 bg-blue-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">-->
+<!--                        <i class="fas fa-file-alt text-blue-600 text-xl"></i>-->
+<!--                    </div>-->
+<!--                    <div class="ml-4 w-0 flex-1">-->
+<!--                        <dt class="text-sm font-medium text-gray-500 truncate">New Applicants</dt>-->
+<!--                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.new}">0</dd>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="mt-4">-->
+<!--                    <a href="#" class="text-xs font-medium text-primary-600 hover:text-primary-800 flex items-center">-->
+<!--                        Review now <i class="fas fa-chevron-right ml-1 text-xs"></i>-->
+<!--                    </a>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Interviewed &ndash;&gt;-->
+<!--        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">-->
+<!--            <div class="p-6">-->
+<!--                <div class="flex items-center">-->
+<!--                    <div class="flex-shrink-0 bg-purple-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">-->
+<!--                        <i class="fas fa-comments text-purple-600 text-xl"></i>-->
+<!--                    </div>-->
+<!--                    <div class="ml-4 w-0 flex-1">-->
+<!--                        <dt class="text-sm font-medium text-gray-500 truncate">Interviewed</dt>-->
+<!--                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.interviewed}">0</dd>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="mt-4">-->
+<!--                    <span class="text-xs font-medium text-gray-500">3 scheduled today</span>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Acceptance Rate &ndash;&gt;-->
+<!--        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">-->
+<!--            <div class="p-6">-->
+<!--                <div class="flex items-center">-->
+<!--                    <div class="flex-shrink-0 bg-green-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">-->
+<!--                        <i class="fas fa-check text-green-600 text-xl"></i>-->
+<!--                    </div>-->
+<!--                    <div class="ml-4 w-0 flex-1">-->
+<!--                        <dt class="text-sm font-medium text-gray-500 truncate">Acceptance Rate</dt>-->
+<!--                        <dd class="text-2xl font-semibold text-gray-900">-->
+<!--                            <span th:if="${stats.total > 0}" th:text="${#numbers.formatDecimal(stats.accepted/stats.total*100, 1, 1)} + '%'">0%</span>-->
+<!--                            <span th:unless="${stats.total > 0}">0%</span>-->
+<!--                        </dd>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="mt-4">-->
+<!--                    <div class="w-full bg-gray-200 rounded-full h-1.5">-->
+<!--                        <div class="bg-green-600 h-1.5 rounded-full"-->
+<!--                             th:style="${'width: ' + (stats.total > 0 ? (stats.accepted/stats.total*100) : 0) + '%'}"></div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Charts Section &ndash;&gt;-->
+<!--    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">-->
+<!--        &lt;!&ndash; Status Distribution &ndash;&gt;-->
+<!--        <div class="bg-white rounded-2xl shadow-soft overflow-hidden">-->
+<!--            <div class="px-6 py-5 border-b border-gray-100">-->
+<!--                <h2 class="text-lg font-semibold text-gray-900 flex items-center">-->
+<!--                    <i class="fas fa-chart-pie text-primary-600 mr-2"></i>-->
+<!--                    Applicant Status Distribution-->
+<!--                </h2>-->
+<!--            </div>-->
+<!--            <div class="p-6">-->
+<!--                <div class="h-80">-->
+<!--                    <canvas id="statusChart"></canvas>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Application Timeline &ndash;&gt;-->
+<!--        <div class="bg-white rounded-2xl shadow-soft overflow-hidden">-->
+<!--            <div class="px-6 py-5 border-b border-gray-100">-->
+<!--                <h2 class="text-lg font-semibold text-gray-900 flex items-center">-->
+<!--                    <i class="fas fa-chart-line text-primary-600 mr-2"></i>-->
+<!--                    Application Timeline (Last 6 Months)-->
+<!--                </h2>-->
+<!--            </div>-->
+<!--            <div class="p-6">-->
+<!--                <div class="h-80">-->
+<!--                    <canvas id="timelineChart"></canvas>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Recent Activity & Quick Actions &ndash;&gt;-->
+<!--    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">-->
+<!--        &lt;!&ndash; Recent Activity &ndash;&gt;-->
+<!--        <div class="lg:col-span-2 bg-white rounded-2xl shadow-soft overflow-hidden">-->
+<!--            <div class="px-6 py-5 border-b border-gray-100">-->
+<!--                <h2 class="text-lg font-semibold text-gray-900 flex items-center">-->
+<!--                    <i class="fas fa-bell text-primary-600 mr-2"></i>-->
+<!--                    Recent Activity-->
+<!--                </h2>-->
+<!--            </div>-->
+<!--            <div class="divide-y divide-gray-100">-->
+<!--                &lt;!&ndash; Activity Item 1 &ndash;&gt;-->
+<!--                <div class="p-6 hover:bg-gray-50 transition-colors duration-150">-->
+<!--                    <div class="flex">-->
+<!--                        <div class="flex-shrink-0">-->
+<!--                            <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">-->
+<!--                                <i class="fas fa-check"></i>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <div class="ml-4">-->
+<!--                            <div class="text-sm font-medium text-gray-900">John Doe accepted offer</div>-->
+<!--                            <div class="text-sm text-gray-500">Senior Developer position</div>-->
+<!--                            <div class="mt-1 text-xs text-gray-400">2 hours ago</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                &lt;!&ndash; Activity Item 2 &ndash;&gt;-->
+<!--                <div class="p-6 hover:bg-gray-50 transition-colors duration-150">-->
+<!--                    <div class="flex">-->
+<!--                        <div class="flex-shrink-0">-->
+<!--                            <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">-->
+<!--                                <i class="fas fa-calendar-alt"></i>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <div class="ml-4">-->
+<!--                            <div class="text-sm font-medium text-gray-900">Interview scheduled</div>-->
+<!--                            <div class="text-sm text-gray-500">With Jane Smith for UX Designer role</div>-->
+<!--                            <div class="mt-1 text-xs text-gray-400">Yesterday, 3:45 PM</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                &lt;!&ndash; Activity Item 3 &ndash;&gt;-->
+<!--                <div class="p-6 hover:bg-gray-50 transition-colors duration-150">-->
+<!--                    <div class="flex">-->
+<!--                        <div class="flex-shrink-0">-->
+<!--                            <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">-->
+<!--                                <i class="fas fa-user-plus"></i>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <div class="ml-4">-->
+<!--                            <div class="text-sm font-medium text-gray-900">New applicant received</div>-->
+<!--                            <div class="text-sm text-gray-500">Alex Johnson applied for Product Manager</div>-->
+<!--                            <div class="mt-1 text-xs text-gray-400">May 15, 10:30 AM</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="px-6 py-4 border-t border-gray-100 text-center">-->
+<!--                <a href="#" class="text-sm font-medium text-primary-600 hover:text-primary-800">-->
+<!--                    View all activity <i class="fas fa-arrow-right ml-1"></i>-->
+<!--                </a>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Quick Actions &ndash;&gt;-->
+<!--        <div class="bg-white rounded-2xl shadow-soft overflow-hidden">-->
+<!--            <div class="px-6 py-5 border-b border-gray-100">-->
+<!--                <h2 class="text-lg font-semibold text-gray-900 flex items-center">-->
+<!--                    <i class="fas fa-bolt text-primary-600 mr-2"></i>-->
+<!--                    Quick Actions-->
+<!--                </h2>-->
+<!--            </div>-->
+<!--            <div class="p-6 space-y-4">-->
+<!--                <a th:href="@{/applicants/new}"-->
+<!--                   class="flex items-center justify-between p-4 bg-primary-50 rounded-lg hover:bg-primary-100 transition-colors duration-200">-->
+<!--                    <div class="flex items-center">-->
+<!--                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">-->
+<!--                            <i class="fas fa-plus"></i>-->
+<!--                        </div>-->
+<!--                        <div class="ml-3">-->
+<!--                            <div class="text-sm font-medium text-gray-900">Add New Applicant</div>-->
+<!--                            <div class="text-xs text-gray-500">Manually enter candidate details</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <i class="fas fa-chevron-right text-gray-400"></i>-->
+<!--                </a>-->
+
+<!--                <a href="#"-->
+<!--                   class="flex items-center justify-between p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors duration-200">-->
+<!--                    <div class="flex items-center">-->
+<!--                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">-->
+<!--                            <i class="fas fa-file-import"></i>-->
+<!--                        </div>-->
+<!--                        <div class="ml-3">-->
+<!--                            <div class="text-sm font-medium text-gray-900">Import Candidates</div>-->
+<!--                            <div class="text-xs text-gray-500">Upload CSV or LinkedIn profiles</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <i class="fas fa-chevron-right text-gray-400"></i>-->
+<!--                </a>-->
+
+<!--                <a href="#"-->
+<!--                   class="flex items-center justify-between p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors duration-200">-->
+<!--                    <div class="flex items-center">-->
+<!--                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">-->
+<!--                            <i class="fas fa-file-export"></i>-->
+<!--                        </div>-->
+<!--                        <div class="ml-3">-->
+<!--                            <div class="text-sm font-medium text-gray-900">Export Data</div>-->
+<!--                            <div class="text-xs text-gray-500">Generate reports in multiple formats</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <i class="fas fa-chevron-right text-gray-400"></i>-->
+<!--                </a>-->
+
+<!--                <a href="#"-->
+<!--                   class="flex items-center justify-between p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors duration-200">-->
+<!--                    <div class="flex items-center">-->
+<!--                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">-->
+<!--                            <i class="fas fa-cog"></i>-->
+<!--                        </div>-->
+<!--                        <div class="ml-3">-->
+<!--                            <div class="text-sm font-medium text-gray-900">Settings</div>-->
+<!--                            <div class="text-xs text-gray-500">Configure your hiring workflow</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <i class="fas fa-chevron-right text-gray-400"></i>-->
+<!--                </a>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Hiring Pipeline &ndash;&gt;-->
+<!--    <div class="bg-white rounded-2xl shadow-soft overflow-hidden">-->
+<!--        <div class="px-6 py-5 border-b border-gray-100">-->
+<!--            <h2 class="text-lg font-semibold text-gray-900 flex items-center">-->
+<!--                <i class="fas fa-project-diagram text-primary-600 mr-2"></i>-->
+<!--                Hiring Pipeline Overview-->
+<!--            </h2>-->
+<!--        </div>-->
+<!--        <div class="p-6">-->
+<!--            <div class="overflow-x-auto">-->
+<!--                <div class="inline-block min-w-full align-middle">-->
+<!--                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">-->
+<!--                        &lt;!&ndash; Pipeline Stage 1 &ndash;&gt;-->
+<!--                        <div class="bg-blue-50 rounded-lg p-4">-->
+<!--                            <div class="flex justify-between items-center mb-3">-->
+<!--                                <h3 class="text-sm font-medium text-blue-800">New Applicants</h3>-->
+<!--                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">-->
+<!--                                        24-->
+<!--                                    </span>-->
+<!--                            </div>-->
+<!--                            <div class="space-y-3">-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs">-->
+<!--                                    <div class="text-sm font-medium">Sarah Johnson</div>-->
+<!--                                    <div class="text-xs text-gray-500">Frontend Developer</div>-->
+<!--                                </div>-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs">-->
+<!--                                    <div class="text-sm font-medium">Michael Chen</div>-->
+<!--                                    <div class="text-xs text-gray-500">Data Scientist</div>-->
+<!--                                </div>-->
+<!--                                <a href="#" class="block text-center text-sm text-blue-600 hover:text-blue-800 mt-2">-->
+<!--                                    View all <i class="fas fa-chevron-right ml-1"></i>-->
+<!--                                </a>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        &lt;!&ndash; Pipeline Stage 2 &ndash;&gt;-->
+<!--                        <div class="bg-purple-50 rounded-lg p-4">-->
+<!--                            <div class="flex justify-between items-center mb-3">-->
+<!--                                <h3 class="text-sm font-medium text-purple-800">Screening</h3>-->
+<!--                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">-->
+<!--                                        15-->
+<!--                                    </span>-->
+<!--                            </div>-->
+<!--                            <div class="space-y-3">-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs">-->
+<!--                                    <div class="text-sm font-medium">David Wilson</div>-->
+<!--                                    <div class="text-xs text-gray-500">Product Manager</div>-->
+<!--                                </div>-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs">-->
+<!--                                    <div class="text-sm font-medium">Emily Rodriguez</div>-->
+<!--                                    <div class="text-xs text-gray-500">UX Designer</div>-->
+<!--                                </div>-->
+<!--                                <a href="#" class="block text-center text-sm text-purple-600 hover:text-purple-800 mt-2">-->
+<!--                                    View all <i class="fas fa-chevron-right ml-1"></i>-->
+<!--                                </a>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        &lt;!&ndash; Pipeline Stage 3 &ndash;&gt;-->
+<!--                        <div class="bg-yellow-50 rounded-lg p-4">-->
+<!--                            <div class="flex justify-between items-center mb-3">-->
+<!--                                <h3 class="text-sm font-medium text-yellow-800">Interview</h3>-->
+<!--                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">-->
+<!--                                        8-->
+<!--                                    </span>-->
+<!--                            </div>-->
+<!--                            <div class="space-y-3">-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs border-l-4 border-yellow-500">-->
+<!--                                    <div class="text-sm font-medium">Robert Kim</div>-->
+<!--                                    <div class="text-xs text-gray-500">Today, 2:00 PM</div>-->
+<!--                                </div>-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs">-->
+<!--                                    <div class="text-sm font-medium">Lisa Wong</div>-->
+<!--                                    <div class="text-xs text-gray-500">Tomorrow, 10:30 AM</div>-->
+<!--                                </div>-->
+<!--                                <a href="#" class="block text-center text-sm text-yellow-600 hover:text-yellow-800 mt-2">-->
+<!--                                    View all <i class="fas fa-chevron-right ml-1"></i>-->
+<!--                                </a>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        &lt;!&ndash; Pipeline Stage 4 &ndash;&gt;-->
+<!--                        <div class="bg-green-50 rounded-lg p-4">-->
+<!--                            <div class="flex justify-between items-center mb-3">-->
+<!--                                <h3 class="text-sm font-medium text-green-800">Offer Stage</h3>-->
+<!--                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">-->
+<!--                                        3-->
+<!--                                    </span>-->
+<!--                            </div>-->
+<!--                            <div class="space-y-3">-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs">-->
+<!--                                    <div class="text-sm font-medium">James Peterson</div>-->
+<!--                                    <div class="text-xs text-gray-500">Offer pending approval</div>-->
+<!--                                </div>-->
+<!--                                <a href="#" class="block text-center text-sm text-green-600 hover:text-green-800 mt-2">-->
+<!--                                    View all <i class="fas fa-chevron-right ml-1"></i>-->
+<!--                                </a>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        &lt;!&ndash; Pipeline Stage 5 &ndash;&gt;-->
+<!--                        <div class="bg-red-50 rounded-lg p-4">-->
+<!--                            <div class="flex justify-between items-center mb-3">-->
+<!--                                <h3 class="text-sm font-medium text-red-800">Hired</h3>-->
+<!--                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">-->
+<!--                                        5-->
+<!--                                    </span>-->
+<!--                            </div>-->
+<!--                            <div class="space-y-3">-->
+<!--                                <div class="bg-white p-3 rounded-lg shadow-xs">-->
+<!--                                    <div class="text-sm font-medium">Jennifer Lee</div>-->
+<!--                                    <div class="text-xs text-gray-500">Started May 1</div>-->
+<!--                                </div>-->
+<!--                                <a href="#" class="block text-center text-sm text-red-600 hover:text-red-800 mt-2">-->
+<!--                                    View all <i class="fas fa-chevron-right ml-1"></i>-->
+<!--                                </a>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<script th:inline="javascript">-->
+<!--    document.addEventListener('DOMContentLoaded', function() {-->
+<!--        // Status Chart-->
+<!--        const statusCtx = document.getElementById('statusChart').getContext('2d');-->
+<!--        new Chart(statusCtx, {-->
+<!--            type: 'doughnut',-->
+<!--            data: {-->
+<!--                labels: ['New', 'Reviewed', 'Interviewed', 'Accepted', 'Rejected'],-->
+<!--                datasets: [{-->
+<!--                    data: [-->
+<!--                        /*[[${stats.new}]]*/ 0,-->
+<!--                        /*[[${stats.reviewed}]]*/ 0,-->
+<!--                        /*[[${stats.interviewed}]]*/ 0,-->
+<!--                        /*[[${stats.accepted}]]*/ 0,-->
+<!--                        /*[[${stats.rejected}]]*/ 0-->
+<!--                    ],-->
+<!--                    backgroundColor: [-->
+<!--                        '#3b82f6', // New (blue)-->
+<!--                        '#f59e0b', // Reviewed (yellow)-->
+<!--                        '#a855f7', // Interviewed (purple)-->
+<!--                        '#10b981', // Accepted (green)-->
+<!--                        '#ef4444'  // Rejected (red)-->
+<!--                    ],-->
+<!--                    borderColor: '#ffffff',-->
+<!--                    borderWidth: 4,-->
+<!--                    hoverBorderWidth: 4,-->
+<!--                    hoverBorderColor: '#f3f4f6'-->
+<!--                }]-->
+<!--            },-->
+<!--            options: {-->
+<!--                responsive: true,-->
+<!--                maintainAspectRatio: false,-->
+<!--                cutout: '70%',-->
+<!--                plugins: {-->
+<!--                    legend: {-->
+<!--                        position: 'bottom',-->
+<!--                        labels: {-->
+<!--                            padding: 20,-->
+<!--                            usePointStyle: true,-->
+<!--                            pointStyle: 'circle'-->
+<!--                        }-->
+<!--                    },-->
+<!--                    tooltip: {-->
+<!--                        callbacks: {-->
+<!--                            label: function(context) {-->
+<!--                                const label = context.label || '';-->
+<!--                                const value = context.raw || 0;-->
+<!--                                const total = context.dataset.data.reduce((a, b) => a + b, 0);-->
+<!--                                const percentage = Math.round((value / total) * 100);-->
+<!--                                return `${label}: ${value} (${percentage}%)`;-->
+<!--                            }-->
+<!--                        }-->
+<!--                    }-->
+<!--                }-->
+<!--            }-->
+<!--        });-->
+
+<!--        // Timeline Chart-->
+<!--        const timelineCtx = document.getElementById('timelineChart').getContext('2d');-->
+<!--        new Chart(timelineCtx, {-->
+<!--            type: 'line',-->
+<!--            data: {-->
+<!--                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],-->
+<!--                datasets: [{-->
+<!--                    label: 'Applications',-->
+<!--                    data: [12, 19, 15, 22, 18, 25],-->
+<!--                    backgroundColor: 'rgba(59, 130, 246, 0.05)',-->
+<!--                    borderColor: 'rgba(59, 130, 246, 1)',-->
+<!--                    pointBackgroundColor: 'rgba(59, 130, 246, 1)',-->
+<!--                    pointBorderColor: '#fff',-->
+<!--                    pointHoverBackgroundColor: '#fff',-->
+<!--                    pointHoverBorderColor: 'rgba(59, 130, 246, 1)',-->
+<!--                    borderWidth: 2.5,-->
+<!--                    tension: 0.4,-->
+<!--                    fill: true-->
+<!--                }]-->
+<!--            },-->
+<!--            options: {-->
+<!--                responsive: true,-->
+<!--                maintainAspectRatio: false,-->
+<!--                scales: {-->
+<!--                    y: {-->
+<!--                        beginAtZero: true,-->
+<!--                        grid: {-->
+<!--                            drawBorder: false,-->
+<!--                        }-->
+<!--                    },-->
+<!--                    x: {-->
+<!--                        grid: {-->
+<!--                            display: false-->
+<!--                        }-->
+<!--                    }-->
+<!--                },-->
+<!--                plugins: {-->
+<!--                    legend: {-->
+<!--                        display: false-->
+<!--                    },-->
+<!--                    tooltip: {-->
+<!--                        mode: 'index',-->
+<!--                        intersect: false,-->
+<!--                    }-->
+<!--                }-->
+<!--            }-->
+<!--        });-->
+<!--    });-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--    <link rel="icon" href="static/logo.svg" />-->
+<!--    <link rel="icon" type="image/svg+xml" href="@{/logo.svg}" />-->
+    <link rel="icon" type="image/svg+xml" th:href="@{/logo.svg}" />
+
+
+    <!-- CSS Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        },
+                        secondary: {
+                            500: '#64748b',
+                            600: '#475569',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.08)',
+                        'soft-lg': '0 10px 30px -5px rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-sans antialiased">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-r from-primary-600 to-violet-700 rounded-2xl shadow-lg overflow-hidden">
+        <div class="px-8 py-10 sm:p-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div class="max-w-2xl">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-white mb-3">Welcome to ApplicantPro</h1>
+                    <p class="text-lg text-violet-100 opacity-90 mb-6">
+                        Streamline your hiring process with powerful applicant tracking and analytics.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a th:href="@{/applicants/new}"
+                           class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-200">
+                            <i class="fas fa-plus mr-2"></i> Add New Applicant
+                        </a>
+                        <a th:href="@{/applicants/list}"
+                           class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-primary-700 bg-white hover:bg-gray-50 transition-all duration-200">
+                            <i class="fas fa-users mr-2"></i> View Candidates
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="w-48 h-48 bg-white/10 rounded-full backdrop-blur-sm flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-6xl opacity-80"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About the System Section -->
+    <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                <i class="fas fa-info-circle text-primary-600 mr-2"></i>
+                About the System
+            </h2>
+        </div>
+        <div class="p-6">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="md:w-1/2">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Streamline Your Application Process</h3>
+                    <p class="text-gray-600 mb-4">
+                        Our Application Management System (AMS) simplifies and automates the entire application process.
+                        From submission to approval, AMS ensures efficiency, accuracy, and transparency for both applicants
+                        and administrators.
+                    </p>
+                    <p class="text-gray-600">
+                        Say goodbye to paperwork and manual tracking — everything is managed digitally in one place.
+                    </p>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gradient-to-r from-primary-50 to-violet-50 rounded-xl p-6 h-full flex items-center justify-center">
+<!--                        <img src="../static/about.png" alt="Digital Application System" class="w-full max-w-md">-->
+                        <img th:src="@{/about.png}" alt="Digital Application System" class="w-full max-w-md">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards Grid -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Total Applicants -->
+        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                        <i class="fas fa-users text-primary-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4 w-0 flex-1">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Total Applicants</dt>
+                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.total}">0</dd>
+                    </div>
+                </div>
+                <div class="mt-4">
+                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                            <i class="fas fa-arrow-up mr-1"></i> 12% from last month
+                        </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Applicants -->
+        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-blue-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                        <i class="fas fa-file-alt text-blue-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4 w-0 flex-1">
+                        <dt class="text-sm font-medium text-gray-500 truncate">New Applicants</dt>
+                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.new}">0</dd>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="#" class="text-xs font-medium text-primary-600 hover:text-primary-800 flex items-center">
+                        Review now <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interviewed -->
+        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-purple-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                        <i class="fas fa-comments text-purple-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4 w-0 flex-1">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Interviewed</dt>
+                        <dd class="text-2xl font-semibold text-gray-900" th:text="${stats.interviewed}">0</dd>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-xs font-medium text-gray-500">3 scheduled today</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acceptance Rate -->
+        <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-1 border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-green-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                        <i class="fas fa-check text-green-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4 w-0 flex-1">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Acceptance Rate</dt>
+                        <dd class="text-2xl font-semibold text-gray-900">
+                            <span th:if="${stats.total > 0}" th:text="${#numbers.formatDecimal(stats.accepted/stats.total*100, 1, 1)} + '%'">0%</span>
+                            <span th:unless="${stats.total > 0}">0%</span>
+                        </dd>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full bg-gray-200 rounded-full h-1.5">
+                        <div class="bg-green-600 h-1.5 rounded-full"
+                             th:style="${'width: ' + (stats.total > 0 ? (stats.accepted/stats.total*100) : 0) + '%'}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                <i class="fas fa-star text-primary-600 mr-2"></i>
+                Key Features
+            </h2>
+        </div>
+        <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">Features That Make a Difference</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-primary-50 to-violet-50 rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-cloud-upload-alt text-primary-600 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 ml-4">Online Application Submission</h4>
+                    </div>
+                    <p class="text-gray-600">Users can submit applications anytime, anywhere through our secure portal.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-primary-50 to-violet-50 rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-chart-line text-primary-600 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 ml-4">Real-Time Tracking</h4>
+                    </div>
+                    <p class="text-gray-600">Monitor the status of applications with live updates and notifications.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-primary-50 to-violet-50 rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-folder-open text-primary-600 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 ml-4">Document Management</h4>
+                    </div>
+                    <p class="text-gray-600">Upload, store, and retrieve required documents securely in one place.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-primary-50 to-violet-50 rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-user-shield text-primary-600 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 ml-4">Role-Based Access</h4>
+                    </div>
+                    <p class="text-gray-600">Different access levels for applicants, reviewers, and administrators.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-primary-50 to-violet-50 rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-bell text-primary-600 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 ml-4">Notifications & Alerts</h4>
+                    </div>
+                    <p class="text-gray-600">Get automated notifications for status changes or required actions.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-primary-50 to-violet-50 rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-mobile-alt text-primary-600 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 ml-4">Mobile Friendly</h4>
+                    </div>
+                    <p class="text-gray-600">Fully responsive design works perfectly on any device.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                <i class="fas fa-cogs text-primary-600 mr-2"></i>
+                How It Works
+            </h2>
+        </div>
+        <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">Simple Steps to Get Started</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 text-2xl font-bold">1</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Register & Login</h4>
+                    <p class="text-gray-600 text-sm">Create an account and log in to the portal</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 text-2xl font-bold">2</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Submit Application</h4>
+                    <p class="text-gray-600 text-sm">Fill out the online form and upload documents</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 text-2xl font-bold">3</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Review Process</h4>
+                    <p class="text-gray-600 text-sm">Administrators review applications</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-primary-600 text-2xl font-bold">4</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Approval & Tracking</h4>
+                    <p class="text-gray-600 text-sm">Track status in real-time</p>
+                </div>
+            </div>
+            <div class="mt-8 bg-gradient-to-r from-primary-50 to-violet-50 rounded-xl p-6 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-6 md:mb-0">
+                    <img src="https://illustrations.popsy.co/violet/working-on-laptop.svg" alt="Workflow illustration" class="w-full max-w-xs mx-auto">
+                </div>
+                <div class="md:w-1/2">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-3">Seamless Workflow Integration</h4>
+                    <p class="text-gray-600 mb-4">
+                        Our system integrates with your existing tools and processes, making adoption
+                        simple and minimizing disruption to your current operations.
+                    </p>
+                    <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                <i class="fas fa-medal text-primary-600 mr-2"></i>
+                Benefits
+            </h2>
+        </div>
+        <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">Why Choose Our System?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-bolt text-primary-600"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Efficiency</h4>
+                        <p class="text-gray-600">Reduces manual work and speeds up the application process significantly.</p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-eye text-primary-600"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Transparency</h4>
+                        <p class="text-gray-600">Applicants can track progress and receive updates instantly.</p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-lock text-primary-600"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Security</h4>
+                        <p class="text-gray-600">Sensitive information is safely stored with role-based access controls.</p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary-100 rounded-lg p-3 flex items-center justify-center h-12 w-12">
+                            <i class="fas fa-mobile-alt text-primary-600"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Convenience</h4>
+                        <p class="text-gray-600">Accessible from any device, anytime with full mobile responsiveness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Status Distribution -->
+        <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100">
+                <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                    <i class="fas fa-chart-pie text-primary-600 mr-2"></i>
+                    Applicant Status Distribution
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="h-80">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Timeline -->
+        <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100">
+                <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                    <i class="fas fa-chart-line text-primary-600 mr-2"></i>
+                    Application Timeline (Last 6 Months)
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="h-80">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity & Quick Actions -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Recent Activity -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-soft overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100">
+                <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                    <i class="fas fa-bell text-primary-600 mr-2"></i>
+                    Recent Activity
+                </h2>
+            </div>
+            <div class="divide-y divide-gray-100">
+                <!-- Activity Item 1 -->
+                <div class="p-6 hover:bg-gray-50 transition-colors duration-150">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-sm font-medium text-gray-900">John Doe accepted offer</div>
+                            <div class="text-sm text-gray-500">Senior Developer position</div>
+                            <div class="mt-1 text-xs text-gray-400">2 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Item 2 -->
+                <div class="p-6 hover:bg-gray-50 transition-colors duration-150">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-sm font-medium text-gray-900">Interview scheduled</div>
+                            <div class="text-sm text-gray-500">With Jane Smith for UX Designer role</div>
+                            <div class="mt-1 text-xs text-gray-400">Yesterday, 3:45 PM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Item 3 -->
+                <div class="p-6 hover:bg-gray-50 transition-colors duration-150">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-sm font-medium text-gray-900">New applicant received</div>
+                            <div class="text-sm text-gray-500">Alex Johnson applied for Product Manager</div>
+                            <div class="mt-1 text-xs text-gray-400">May 15, 10:30 AM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 text-center">
+                <a href="#" class="text-sm font-medium text-primary-600 hover:text-primary-800">
+                    View all activity <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100">
+                <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                    <i class="fas fa-bolt text-primary-600 mr-2"></i>
+                    Quick Actions
+                </h2>
+            </div>
+            <div class="p-6 space-y-4">
+                <a th:href="@{/applicants/new}"
+                   class="flex items-center justify-between p-4 bg-primary-50 rounded-lg hover:bg-primary-100 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="ml-3">
+                            <div class="text-sm font-medium text-gray-900">Add New Applicant</div>
+                            <div class="text-xs text-gray-500">Manually enter candidate details</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </a>
+
+                <a href="#"
+                   class="flex items-center justify-between p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fas fa-file-import"></i>
+                        </div>
+                        <div class="ml-3">
+                            <div class="text-sm font-medium text-gray-900">Import Candidates</div>
+                            <div class="text-xs text-gray-500">Upload CSV or LinkedIn profiles</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </a>
+
+                <a href="#"
+                   class="flex items-center justify-between p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <div class="ml-3">
+                            <div class="text-sm font-medium text-gray-900">Export Data</div>
+                            <div class="text-xs text-gray-500">Generate reports in multiple formats</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </a>
+
+                <a href="#"
+                   class="flex items-center justify-between p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="ml-3">
+                            <div class="text-sm font-medium text-gray-900">Settings</div>
+                            <div class="text-xs text-gray-500">Configure your hiring workflow</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hiring Pipeline -->
+    <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                <i class="fas fa-project-diagram text-primary-600 mr-2"></i>
+                Hiring Pipeline Overview
+            </h2>
+        </div>
+        <div class="p-6">
+            <div class="overflow-x-auto">
+                <div class="inline-block min-w-full align-middle">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <!-- Pipeline Stage 1 -->
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-sm font-medium text-blue-800">New Applicants</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        24
+                                    </span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg shadow-xs">
+                                    <div class="text-sm font-medium">Sarah Johnson</div>
+                                    <div class="text-xs text-gray-500">Frontend Developer</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg shadow-xs">
+                                    <div class="text-sm font-medium">Michael Chen</div>
+                                    <div class="text-xs text-gray-500">Data Scientist</div>
+                                </div>
+                                <a href="#" class="block text-center text-sm text-blue-600 hover:text-blue-800 mt-2">
+                                    View all <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Stage 2 -->
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-sm font-medium text-purple-800">Screening</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                        15
+                                    </span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg shadow-xs">
+                                    <div class="text-sm font-medium">David Wilson</div>
+                                    <div class="text-xs text-gray-500">Product Manager</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg shadow-xs">
+                                    <div class="text-sm font-medium">Emily Rodriguez</div>
+                                    <div class="text-xs text-gray-500">UX Designer</div>
+                                </div>
+                                <a href="#" class="block text-center text-sm text-purple-600 hover:text-purple-800 mt-2">
+                                    View all <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Stage 3 -->
+                        <div class="bg-yellow-50 rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-sm font-medium text-yellow-800">Interview</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                        8
+                                    </span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg shadow-xs border-l-4 border-yellow-500">
+                                    <div class="text-sm font-medium">Robert Kim</div>
+                                    <div class="text-xs text-gray-500">Today, 2:00 PM</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg shadow-xs">
+                                    <div class="text-sm font-medium">Lisa Wong</div>
+                                    <div class="text-xs text-gray-500">Tomorrow, 10:30 AM</div>
+                                </div>
+                                <a href="#" class="block text-center text-sm text-yellow-600 hover:text-yellow-800 mt-2">
+                                    View all <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Stage 4 -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-sm font-medium text-green-800">Offer Stage</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        3
+                                    </span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg shadow-xs">
+                                    <div class="text-sm font-medium">James Peterson</div>
+                                    <div class="text-xs text-gray-500">Offer pending approval</div>
+                                </div>
+                                <a href="#" class="block text-center text-sm text-green-600 hover:text-green-800 mt-2">
+                                    View all <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Stage 5 -->
+                        <div class="bg-red-50 rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-sm font-medium text-red-800">Hired</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        5
+                                    </span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg shadow-xs">
+                                    <div class="text-sm font-medium">Jennifer Lee</div>
+                                    <div class="text-xs text-gray-500">Started May 1</div>
+                                </div>
+                                <a href="#" class="block text-center text-sm text-red-600 hover:text-red-800 mt-2">
+                                    View all <i class="fas fa-chevron-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        // Status Chart
+        const statusCtx = document.getElementById('statusChart').getContext('2d');
+        new Chart(statusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['New'.toUpperCase(), 'Reviewed'.toUpperCase(), 'Interviewed'.toUpperCase(), 'Accepted'.toUpperCase(), 'Rejected'.toUpperCase()],
+                datasets: [{
+                    data: [
+                        /*[[${stats.new}]]*/ 0,
+                        /*[[${stats.reviewed}]]*/ 0,
+                        /*[[${stats.interviewed}]]*/ 0,
+                        /*[[${stats.accepted}]]*/ 0,
+                        /*[[${stats.rejected}]]*/ 0
+                    ],
+                    backgroundColor: [
+                        '#8b5cf6', // New (violet)
+                        '#f59e0b', // Reviewed (yellow)
+                        '#a855f7', // Interviewed (purple)
+                        '#10b981', // Accepted (green)
+                        '#ef4444'  // Rejected (red)
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                    hoverBorderWidth: 4,
+                    hoverBorderColor: '#f3f4f6'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = Math.round((value / total) * 100);
+                                return `${label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Timeline Chart
+        const timelineCtx = document.getElementById('timelineChart').getContext('2d');
+        new Chart(timelineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Applications',
+                    data: [12, 19, 15, 22, 18, 25],
+                    backgroundColor: 'rgba(139, 92, 246, 0.05)',
+                    borderColor: 'rgba(139, 92, 246, 1)',
+                    pointBackgroundColor: 'rgba(139, 92, 246, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(139, 92, 246, 1)',
+                    borderWidth: 2.5,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            drawBorder: false,
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    }
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
